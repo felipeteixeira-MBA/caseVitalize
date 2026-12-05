@@ -7,7 +7,7 @@ professor. (A reconciliação financeira tem testes próprios em
 tests/test_pagamentos.py.)
 
 Uso:
-    python tests/test_base_analitica.py [data/raw]
+    python tests/test_base_analitica.py [dados/brutos]
 """
 import sys
 from pathlib import Path
@@ -36,10 +36,10 @@ TOL = 0.01
 
 
 def main() -> None:
-    raw = Path(sys.argv[1] if len(sys.argv) > 1 else "data/raw")
+    raw = Path(sys.argv[1] if len(sys.argv) > 1 else "dados/brutos")
     faltam = [a for a in ARQUIVOS if not (raw / a).exists()]
     if faltam:
-        sys.exit(f"Arquivos ausentes em {raw}: {faltam} (ver data/README.md)")
+        sys.exit(f"Arquivos ausentes em {raw}: {faltam} (data room completo)")
 
     base, serie = construir_base(raw)
     falhas = []

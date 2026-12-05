@@ -7,7 +7,7 @@ slide do professor (R$ 492.571,70 bruto / R$ 436.442,35 líquido em set/26).
 
 Uso:
     python tests/test_pagamentos.py [caminho/para/pagamentos.csv]
-    (padrão: data/raw/pagamentos.csv)
+    (padrão: dados/brutos/pagamentos.csv)
 """
 import sys
 from pathlib import Path
@@ -37,7 +37,7 @@ def aproximado(a: float, b: float, tol: float = TOL) -> bool:
 
 
 def main() -> None:
-    caminho = sys.argv[1] if len(sys.argv) > 1 else "data/raw/pagamentos.csv"
+    caminho = sys.argv[1] if len(sys.argv) > 1 else "dados/brutos/pagamentos.csv"
     df = carregar_pagamentos(caminho)
     ap_dedup, dups = deduplicar_aprovados(df)
 

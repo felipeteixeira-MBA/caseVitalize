@@ -17,9 +17,9 @@ e dos slides do professor — ver tests/test_base_analitica.py):
     5. Nenhuma variável usa informação posterior ao corte (anti-vazamento).
 
 Uso:
-    python src/base_analitica.py [data/raw]
-Saídas (locais, fora do Git): reports/base_analitica_corte.csv,
-reports/serie_churn_mensal.csv e um resumo impresso no terminal.
+    python src/base_analitica.py [dados/brutos]
+Saídas (locais, fora do Git): saidas/base_analitica_corte.csv,
+saidas/serie_churn_mensal.csv e um resumo impresso no terminal.
 """
 import sys
 from pathlib import Path
@@ -223,13 +223,13 @@ def construir_base(raw: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def main() -> None:
-    raw = Path(sys.argv[1] if len(sys.argv) > 1 else "data/raw")
+    raw = Path(sys.argv[1] if len(sys.argv) > 1 else "dados/brutos")
     faltam = [a for a in ARQUIVOS if not (raw / a).exists()]
     if faltam:
-        sys.exit(f"Arquivos ausentes em {raw}: {faltam} (ver data/README.md)")
+        sys.exit(f"Arquivos ausentes em {raw}: {faltam} (data room completo)")
     base, serie = construir_base(raw)
 
-    saida = Path("reports")
+    saida = Path("saidas")
     saida.mkdir(exist_ok=True)
     base.to_csv(saida / "base_analitica_corte.csv", index=False)
     serie.to_csv(saida / "serie_churn_mensal.csv", index=False)

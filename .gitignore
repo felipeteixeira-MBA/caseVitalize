@@ -1,25 +1,17 @@
-# Dados — nunca versionar
-data/
-*.csv
-*.parquet
+# Dados e segredos fora do repositório
+dados/
 *.zip
-heatmaps*/
-*.png
-*.jpg
-
-# Exceções: documentação dentro de data/
-!data/README.md
-
-# Saídas grandes e temporários
-reports/*.pdf
-reports/*.xlsx
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-.DS_Store
-Thumbs.db
-
-# Credenciais — jamais
+*.parquet
+*.csv
 .env
-*.token
-*secret*
+.env*
+*.key
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Sistema
+.DS_Store

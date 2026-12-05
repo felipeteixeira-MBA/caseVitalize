@@ -16,7 +16,7 @@ não desconta impostos nem custos.
 
 Uso:
     python src/reconciliacao_pagamentos.py [caminho/para/pagamentos.csv]
-    (padrão: data/raw/pagamentos.csv)
+    (padrão: dados/brutos/pagamentos.csv)
 """
 import sys
 from pathlib import Path
@@ -75,7 +75,7 @@ def resumo_mensal(ap_dedup: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    caminho = sys.argv[1] if len(sys.argv) > 1 else "data/raw/pagamentos.csv"
+    caminho = sys.argv[1] if len(sys.argv) > 1 else "dados/brutos/pagamentos.csv"
     df = carregar_pagamentos(caminho)
     ap_dedup, dups = deduplicar_aprovados(df)
 
@@ -90,7 +90,7 @@ def main() -> None:
     print("\nMês a mês (aprovado, deduplicado, Brasília):")
     print(tab.to_string())
 
-    saida = Path("reports/reconciliacao_pagamentos_mensal.csv")
+    saida = Path("saidas/reconciliacao_pagamentos_mensal.csv")
     saida.parent.mkdir(exist_ok=True)
     tab.to_csv(saida)
     print(f"\nSalvo em {saida}")
